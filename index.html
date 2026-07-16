@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="婚活市場を数字で読み解く無料ガイドの紹介ページです。">
+  <title>数字で見る婚活の教科書｜無料プレゼント</title>
+  <style>
+    :root { --pink:#ef62a7; --pink-deep:#df3c8d; --pink-pale:#fff2fa; --ink:#252126; --muted:#746d73; --paper:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#fff7fb; color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif; -webkit-font-smoothing:antialiased; }
+    .page { max-width:480px; margin:0 auto; min-height:100vh; background:var(--paper); overflow:hidden; }
+    h1,h2,h3,p { margin:0; }
+
+    /* ヒーロー */
+    .hero { position:relative; padding:46px 22px 42px; text-align:center; background:linear-gradient(155deg,#fff 0%,#fff9fd 53%,#ffeaf5 100%); }
+    .hero::before,.hero::after { content:""; position:absolute; border-radius:50%; background:#f9c4df; opacity:.45; }
+    .hero::before { width:174px; height:174px; right:-92px; top:-76px; }
+    .hero::after  { width:102px; height:102px; left:-50px; bottom:-46px; }
+    .eyebrow { position:relative; display:inline-block; margin:0 0 18px; padding:6px 14px; border-radius:999px; background:#fff; color:var(--pink-deep); font-size:12px; font-weight:800; letter-spacing:.07em; box-shadow:0 4px 14px #e88bbb2e; }
+    h1 { position:relative; font-size:28px; line-height:1.5; font-weight:900; }
+    h1 em { color:var(--pink-deep); font-style:normal; }
+    .hero-lead { position:relative; margin:18px auto 0; max-width:350px; font-size:15px; line-height:2; font-weight:600; color:var(--muted); }
+    .gift { position:relative; margin:28px auto 0; max-width:360px; padding:22px 18px 20px; border:1px solid #f7c9e0; border-radius:19px; background:#fff; box-shadow:0 11px 24px #de60951c; }
+    .gift-label { display:inline-block; padding:5px 13px; border-radius:20px; background:linear-gradient(100deg,#f171b1,#e84998); color:#fff; font-size:13px; font-weight:900; }
+    .gift h2 { margin-top:12px; font-size:22px; line-height:1.45; font-weight:900; }
+    .gift p { margin-top:10px; color:var(--muted); font-size:13px; line-height:2; }
+
+    /* セクション共通 */
+    .section { padding:44px 22px; }
+    .section--pink { background:var(--pink-pale); }
+    .section-title { text-align:center; font-size:22px; line-height:1.6; font-weight:900; }
+    .section-title em { color:var(--pink-deep); font-style:normal; }
+    .section-intro { margin:13px auto 0; color:var(--muted); text-align:center; font-size:14px; line-height:1.85; }
+
+    /* ヒーロー直下LINE CTA */
+    .cta-top { padding:30px 22px; background:#fff; border-bottom:1px solid #f7d8eb; }
+    .line-btn { display:block; background:#06C755; color:#fff; font-weight:900; text-align:center; padding:20px 16px 16px; border-radius:14px; text-decoration:none; font-size:22px; line-height:1.35; box-shadow:0 8px 22px rgba(6,199,85,0.30); }
+    .line-btn small { display:block; font-size:11px; font-weight:400; margin-top:7px; opacity:.85; }
+    .cta-note { margin-top:10px; text-align:center; font-size:12px; color:var(--muted); }
+
+    /* 悩み */
+    .troubles { display:grid; gap:10px; margin:25px 0 0; padding:0; list-style:none; }
+    .troubles li { position:relative; padding:15px 15px 15px 47px; border-radius:12px; background:#fff; font-size:14px; font-weight:700; line-height:1.65; box-shadow:0 5px 14px #d94d8610; }
+    .troubles li::before { content:"?"; position:absolute; left:15px; top:50%; width:22px; height:22px; transform:translateY(-50%); border-radius:50%; background:#f8b5d7; color:#fff; font-family:Georgia,serif; font-size:16px; font-weight:700; line-height:22px; text-align:center; }
+
+    /* 教科書カード */
+    .data-card { margin-top:25px; padding:27px 19px 12px; border:1px solid #f3c2db; border-radius:20px; background:#fff; box-shadow:0 8px 20px #e1589215; }
+    .book-icon { font-size:29px; text-align:center; }
+    .data-card h3 { margin-top:8px; text-align:center; font-size:21px; line-height:1.5; font-weight:900; }
+    .data-card .mini { margin:7px 0 20px; color:var(--pink-deep); text-align:center; font-size:12px; font-weight:800; }
+    .contents { margin:0; padding:0; list-style:none; }
+    .contents li { display:flex; gap:11px; padding:16px 2px; border-top:1px solid #f1d7e4; font-size:15px; font-weight:700; line-height:1.7; }
+    .contents li::before { content:"✓"; flex:0 0 auto; color:var(--pink); font-size:23px; font-weight:900; line-height:1; }
+
+    /* 3つの視点 */
+    .benefits { display:grid; gap:13px; margin-top:25px; }
+    .benefit { padding:20px 17px; border-radius:16px; background:#fff; border:1px solid #f8d8e8; }
+    .benefit-number { color:var(--pink); font-size:12px; font-weight:900; letter-spacing:.09em; }
+    .benefit h3 { margin:5px 0 7px; font-size:17px; font-weight:900; }
+    .benefit p { color:var(--muted); font-size:13px; line-height:1.9; }
+    .quote { margin:25px 0 0; padding:24px 18px; border-radius:18px; background:linear-gradient(135deg,#fff 0%,#fff5fb 100%); border:1px solid #f5d5e5; text-align:center; }
+    .quote p { font-size:17px; line-height:1.8; font-weight:900; }
+    .quote p strong { color:var(--pink-deep); }
+
+    /* 下部CTA */
+    .cta-section { padding:44px 22px 58px; }
+
+    /* スティッキー */
+    .sticky { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:480px; padding:10px 18px 16px; background:#fff; box-shadow:0 -3px 18px rgba(0,0,0,0.10); z-index:999; display:none; }
+    .sticky a { display:block; background:#06C755; color:#fff; font-weight:900; text-align:center; padding:15px; border-radius:12px; text-decoration:none; font-size:17px; }
+
+    @media (min-width:481px) { body { padding:26px 0; } .page { box-shadow:0 8px 35px #bd7e9d21; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ① ヒーロー -->
+    <section class="hero">
+      <p class="eyebrow">婚活を、感覚だけで終わらせない。</p>
+      <h1>婚活市場で今、<br>何が起きているか<br><em>知っていますか？</em></h1>
+      <p class="hero-lead">
+        理想のお相手に出会うために<br>
+        いま知っておきたい<br>
+        婚活市場の現実を<br>
+        数字でわかりやすくまとめました
+      </p>
+      <div class="gift">
+        <span class="gift-label">無料プレゼント</span>
+        <h2>📚 数字で見る<br>婚活の教科書【最新版】</h2>
+        <p>
+          データをもとに<br>
+          これからの婚活で<br>
+          大切な視点をお届けします
+        </p>
+      </div>
+    </section>
+
+    <!-- ② ヒーロー直下 LINE CTA -->
+    <div class="cta-top">
+      <a href="https://lin.ee/qYCi0W9" class="line-btn">
+        LINEで<br>教科書を受け取る
+        <small>友だち追加は無料・勧誘メッセージは送りません</small>
+      </a>
+    </div>
+
+    <!-- ③ 悩み -->
+    <section class="section section--pink">
+      <h2 class="section-title">こんな不安を、<br><em>ひとりで抱えていませんか？</em></h2>
+      <ul class="troubles">
+        <li>「30代後半からの婚活」って、実際どうなの？</li>
+        <li>頑張っているのに、なぜ出会いにつながらないの？</li>
+        <li>相手に求められる条件や価値観を知りたい</li>
+        <li>情報が多すぎて、何を信じればいいかわからない</li>
+      </ul>
+    </section>
+
+    <!-- ④ 教科書の中身 -->
+    <section class="section">
+      <h2 class="section-title">婚活市場の現実も、<br>データで確認しておきませんか？</h2>
+      <p class="section-intro">思い込みではなく、いま起きていることを知る。<br>それが、あなたらしい選択への第一歩です。</p>
+      <div class="data-card">
+        <div class="book-icon">📚</div>
+        <h3>数字で見る婚活の教科書<br>【最新版】</h3>
+        <p class="mini">婚活の「いま」を、やさしく整理</p>
+        <ul class="contents">
+          <li>令和の女性の8割が「夫婦別室」を<br>希望する本当の理由</li>
+          <li>婚活市場での男女比が逆転した理由とは？</li>
+          <li>「30代後半はもう遅い」は本当か？ データで検証</li>
+          <li>理想の結婚相手に求められるのは年収より〇〇</li>
+          <li>成婚した人が意識した、たった一つのこと</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ⑤ 3つの視点 -->
+    <section class="section section--pink">
+      <h2 class="section-title">この教科書で<br><em>手に入る3つの視点</em></h2>
+      <div class="benefits">
+        <article class="benefit">
+          <p class="benefit-number">POINT 01</p>
+          <h3>不安を、事実で整理できる</h3>
+          <p>あいまいな噂に振り回されず、今の自分に<br>必要なことを見つめやすくなります。</p>
+        </article>
+        <article class="benefit">
+          <p class="benefit-number">POINT 02</p>
+          <h3>出会いの見方が変わる</h3>
+          <p>条件だけでは見えにくい、長く心地よい<br>関係をつくるためのヒントが得られます。</p>
+        </article>
+        <article class="benefit">
+          <p class="benefit-number">POINT 03</p>
+          <h3>次の一歩を選びやすくなる</h3>
+          <p>あなたのペースと価値観を大切にしながら、<br>これからの行動を考えられます。</p>
+        </article>
+      </div>
+      <div class="quote">
+        <p>遠回りしない婚活を<br><strong>数字で確認してください</strong></p>
+      </div>
+    </section>
+
+    <!-- ⑥ 下部 LINE CTA -->
+    <section class="cta-section">
+      <a href="https://lin.ee/qYCi0W9" class="line-btn">
+        LINEで<br>教科書を受け取る
+        <small>友だち追加は無料・勧誘メッセージは送りません</small>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- スティッキーボタン -->
+  <div class="sticky" id="sticky">
+    <a href="https://lin.ee/qYCi0W9">LINEで教科書を受け取る →</a>
+  </div>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      document.getElementById('sticky').style.display = window.scrollY > 400 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
